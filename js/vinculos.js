@@ -2,7 +2,7 @@
 //
 //   data-campo="telefone"   → substitui o texto do elemento
 //   data-link="tjce"        → define o href do link
-//   data-wa="pedido"        → monta um link do WhatsApp com a mensagem padrão
+//   data-email="pedido"     → monta um link de e-mail com o assunto padrão
 //   data-texto="telefone"   → preenche também o texto do link
 
 import { consultarTodos } from "./utilitarios.js";
@@ -24,7 +24,6 @@ export function valores(cartorio) {
     enderecoCompleto: `${endereco.logradouro} · ${endereco.cidade} – ${endereco.uf}`,
     cep: endereco.cep,
     telefone: contato.telefone,
-    whatsapp: contato.whatsapp,
     email: contato.email,
     instagram: contato.instagram,
     horario: atendimento.resumo,
@@ -35,10 +34,9 @@ export function valores(cartorio) {
   };
 }
 
-export function linkWhatsApp(cartorio, intencao = "duvida") {
-  const numero = String(cartorio.contato.whatsappNumero).replace(/\D/g, "");
-  const mensagem = cartorio.mensagens[intencao] || cartorio.mensagens.duvida;
-  return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+export function linkEmail(cartorio, assunto = "duvida") {
+  const titulo = cartorio.assuntos[assunto] || cartorio.assuntos.duvida;
+  return `mailto:${cartorio.contato.email}?subject=${encodeURIComponent(titulo)}`;
 }
 
 export function destinos(cartorio) {
@@ -49,8 +47,7 @@ export function destinos(cartorio) {
 
   return {
     telefone: `tel:${cartorio.contato.telefoneLink}`,
-    whatsapp: linkWhatsApp(cartorio, "duvida"),
-    email: `mailto:${cartorio.contato.email}`,
+    email: linkEmail(cartorio, "duvida"),
     instagram: cartorio.contato.instagramUrl,
     mapa: `https://www.google.com/maps?q=${enderecoCodificado}`,
     mapaEmbed: `https://www.google.com/maps?q=${enderecoCodificado}&output=embed`,
@@ -85,9 +82,7 @@ export function preencherVinculos(cartorio, raiz = document) {
     }
   });
 
-  consultarTodos("[data-wa]", raiz).forEach((elemento) => {
-    elemento.setAttribute("href", linkWhatsApp(cartorio, elemento.dataset.wa));
-    elemento.setAttribute("target", "_blank");
-    elemento.setAttribute("rel", "noopener");
+  consultarTodos("[data-email]", raiz).forEach((elemento) => {
+    elemento.setAttribute("href", linkEmail(cartorio, elemento.dataset.email));
   });
 }

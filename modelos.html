@@ -30,13 +30,13 @@
     window.setTimeout(function () {
       document.documentElement.classList.add("site-pronto");
     }, 2000);
-    // Evita que um toque em "WhatsApp" dispare antes do link ser montado pelo JS.
+    // Evita que um toque em "Enviar e-mail" dispare antes do link ser montado pelo JS.
     document.addEventListener("click", function (e) {
-      var a = e.target && e.target.closest && e.target.closest("[data-wa]");
+      var a = e.target && e.target.closest && e.target.closest("[data-email]");
       if (!a) return;
       var h = a.getAttribute("href") || "";
-      if (/^https?:\/\/wa\.me\//i.test(h)) return; // link pronto
-      if (h === "#" || h === "" || h.charAt(0) === "#") { e.preventDefault(); }
+      if (/^mailto:/i.test(h)) return; // link pronto
+      e.preventDefault();
     }, true);
   </script>
 </head>
@@ -72,7 +72,7 @@
           <h2>Ficou em dúvida no preenchimento?</h2>
           <p>Fale com o atendimento antes de assinar. Formulário preenchido de forma incorreta precisa ser refeito.</p>
           <p class="cta__acoes sem-margem">
-            <a class="botao botao--contraste" href="#" data-wa="duvida" rel="noopener" target="_blank">Tirar dúvida</a>
+            <a class="botao botao--contraste" data-email="duvida">Tirar dúvida</a>
           </p>
         </div>
     </section>

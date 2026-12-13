@@ -30,13 +30,13 @@
     window.setTimeout(function () {
       document.documentElement.classList.add("site-pronto");
     }, 2000);
-    // Evita que um toque em "WhatsApp" dispare antes do link ser montado pelo JS.
+    // Evita que um toque em "Enviar e-mail" dispare antes do link ser montado pelo JS.
     document.addEventListener("click", function (e) {
-      var a = e.target && e.target.closest && e.target.closest("[data-wa]");
+      var a = e.target && e.target.closest && e.target.closest("[data-email]");
       if (!a) return;
       var h = a.getAttribute("href") || "";
-      if (/^https?:\/\/wa\.me\//i.test(h)) return; // link pronto
-      if (h === "#" || h === "" || h.charAt(0) === "#") { e.preventDefault(); }
+      if (/^mailto:/i.test(h)) return; // link pronto
+      e.preventDefault();
     }, true);
   </script>
 </head>
@@ -57,7 +57,7 @@
           </p>
           <div class="botoes">
             <a class="botao botao--contraste" href="servicos.html">Conheça nossos serviços</a>
-            <a class="botao botao--claro" href="#" data-wa="duvida" rel="noopener" target="_blank">Falar no WhatsApp</a>
+            <a class="botao botao--claro" data-email="duvida">Enviar e-mail</a>
           </div>
         </div>
         <div class="abertura__figura" aria-hidden="true">
@@ -199,11 +199,11 @@
         <span class="secao__rotulo">Acompanhamento</span>
         <h2 id="titulo-pedido">Consulte o andamento do seu pedido</h2>
         <p>
-          Informe o número do protocolo pelo WhatsApp e o atendimento retorna com a
+          Informe o número do protocolo por e-mail e o atendimento retorna com a
           situação do seu pedido.
         </p>
         <p class="sem-margem">
-          <a class="botao botao--contraste" href="#" data-wa="pedido" rel="noopener" target="_blank">Consultar meu pedido</a>
+          <a class="botao botao--contraste" data-email="pedido">Consultar meu pedido</a>
         </p>
       </div>
     </section>

@@ -25,12 +25,12 @@ export function aviso({ titulo, html }) {
         </div>`;
 }
 
-export function ctaWhatsApp({ titulo, texto, rotulo, intencao = "duvida" }) {
+export function ctaEmail({ titulo, texto, rotulo, assunto = "duvida" }) {
   return `        <div class="cta">
           <h2>${esc(titulo)}</h2>
           <p>${esc(texto)}</p>
           <p class="cta__acoes sem-margem">
-            <a class="botao botao--contraste" data-wa="${esc(intencao)}" rel="noopener" target="_blank">${esc(rotulo)}</a>
+            <a class="botao botao--contraste" data-email="${esc(assunto)}">${esc(rotulo)}</a>
           </p>
         </div>`;
 }

@@ -9,7 +9,7 @@
   <link rel="shortcut icon" href="favicon.ico" />
   <meta name="theme-color" content="#0d7f78" />
   <title>Contato e localização – Cartório Arquimedes Bucar</title>
-  <meta name="description" content="Endereço, telefone, WhatsApp, e-mail e horário de atendimento." />
+  <meta name="description" content="Endereço, telefone, e-mail e horário de atendimento." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
@@ -30,13 +30,13 @@
     window.setTimeout(function () {
       document.documentElement.classList.add("site-pronto");
     }, 2000);
-    // Evita que um toque em "WhatsApp" dispare antes do link ser montado pelo JS.
+    // Evita que um toque em "Enviar e-mail" dispare antes do link ser montado pelo JS.
     document.addEventListener("click", function (e) {
-      var a = e.target && e.target.closest && e.target.closest("[data-wa]");
+      var a = e.target && e.target.closest && e.target.closest("[data-email]");
       if (!a) return;
       var h = a.getAttribute("href") || "";
-      if (/^https?:\/\/wa\.me\//i.test(h)) return; // link pronto
-      if (h === "#" || h === "" || h.charAt(0) === "#") { e.preventDefault(); }
+      if (/^mailto:/i.test(h)) return; // link pronto
+      e.preventDefault();
     }, true);
   </script>
 </head>

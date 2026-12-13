@@ -22,9 +22,7 @@
   "contato": {
     "telefone": "(88) 8812-7535",
     "telefoneLink": "+558888127535",
-    "whatsapp": "(88) 98812-7535",
-    "whatsappNumero": "5588988127535",
-    "email": "2cartorioguaraciaba@gmail.com",
+    "email": "atendimento@2oficioguaraciaba.com.br",
     "instagram": "@2cartorioguaraciaba",
     "instagramUrl": "https://www.instagram.com/2cartorioguaraciaba"
   },
@@ -45,10 +43,10 @@
     "privacidadeAtualizadoEm": "[PREENCHER: data da última revisão]"
   },
 
-  "mensagens": {
-    "duvida": "Olá, gostaria de tirar uma dúvida.",
-    "pedido": "Olá, gostaria de consultar o andamento do meu pedido. Protocolo: ",
-    "certidao": "Olá, gostaria de solicitar uma certidão."
+  "assuntos": {
+    "duvida": "Dúvida sobre os serviços do cartório",
+    "pedido": "Andamento de pedido",
+    "certidao": "Pedido de certidão"
   },
 
   "links": {

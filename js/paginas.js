@@ -46,16 +46,13 @@ export function blocoContato(cartorio) {
             <dl class="dados">
               <dt>Telefone</dt>
               <dd><a data-link="telefone" data-texto="telefone"></a></dd>
-              <dt>WhatsApp</dt>
-              <dd><a data-link="whatsapp" data-texto="whatsapp"></a></dd>
               <dt>E-mail</dt>
               <dd><a data-link="email" data-texto="email"></a></dd>
               <dt>Instagram</dt>
               <dd><a data-link="instagram" data-texto="instagram"></a></dd>
             </dl>
             <div class="botoes">
-              <a class="botao botao--principal" data-wa="duvida" rel="noopener" target="_blank">Falar no WhatsApp</a>
-              <a class="botao botao--secundario" data-link="email">Enviar e-mail</a>
+              <a class="botao botao--principal" data-email="duvida">Enviar e-mail</a>
             </div>
           </div>
 

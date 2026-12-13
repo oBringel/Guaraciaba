@@ -30,13 +30,13 @@
     window.setTimeout(function () {
       document.documentElement.classList.add("site-pronto");
     }, 2000);
-    // Evita que um toque em "WhatsApp" dispare antes do link ser montado pelo JS.
+    // Evita que um toque em "Enviar e-mail" dispare antes do link ser montado pelo JS.
     document.addEventListener("click", function (e) {
-      var a = e.target && e.target.closest && e.target.closest("[data-wa]");
+      var a = e.target && e.target.closest && e.target.closest("[data-email]");
       if (!a) return;
       var h = a.getAttribute("href") || "";
-      if (/^https?:\/\/wa\.me\//i.test(h)) return; // link pronto
-      if (h === "#" || h === "" || h.charAt(0) === "#") { e.preventDefault(); }
+      if (/^mailto:/i.test(h)) return; // link pronto
+      e.preventDefault();
     }, true);
   </script>
 </head>
@@ -99,9 +99,9 @@
     <section class="secao" aria-label="Contato">
         <div class="cta">
           <h2>Dúvida sobre um documento?</h2>
-          <p>Envie uma foto do documento pelo WhatsApp que o atendimento confirma a origem do ato.</p>
+          <p>Envie uma foto do documento por e-mail e o atendimento confirma a origem do ato.</p>
           <p class="cta__acoes sem-margem">
-            <a class="botao botao--contraste" href="#" data-wa="duvida" rel="noopener" target="_blank">Falar no WhatsApp</a>
+            <a class="botao botao--contraste" data-email="duvida">Enviar e-mail</a>
           </p>
         </div>
     </section>

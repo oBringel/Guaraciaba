@@ -63,7 +63,6 @@ export function rodapeHtml(cartorio, servicos) {
             <span data-campo="cidade"></span> – <span data-campo="uf"></span> ·
             CEP <span data-campo="cep"></span><br />
             Telefone: <a data-link="telefone" data-texto="telefone"></a><br />
-            WhatsApp: <a data-link="whatsapp" data-texto="whatsapp"></a><br />
             E-mail: <a data-link="email" data-texto="email"></a><br />
             Instagram: <a data-link="instagram" data-texto="instagram"></a>
           </address>

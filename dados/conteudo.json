@@ -63,7 +63,7 @@
     },
     {
       "pergunta": "Como consulto o andamento do meu pedido?",
-      "html": "<p>Envie o número do protocolo pelo WhatsApp do cartório. O atendimento retorna com a situação do pedido.</p><p class=\"sem-margem\"><a class=\"botao botao--secundario\" data-wa=\"pedido\" rel=\"noopener\" target=\"_blank\">Consultar pelo WhatsApp</a></p>"
+      "html": "<p>Envie o número do protocolo por e-mail. O atendimento retorna com a situação do pedido.</p><p class=\"sem-margem\"><a class=\"botao botao--secundario\" data-email=\"pedido\">Consultar por e-mail</a></p>"
     },
     {
       "pergunta": "O que é abertura de firma e por que preciso fazer isso?",
