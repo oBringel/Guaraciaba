@@ -703,6 +703,12 @@
   border-bottom: 1px solid var(--borda);
   color: var(--titulo);
   font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* O e-mail é longo: menor para caber no painel, inclusive no celular. */
+.dados dd a[data-link="email"] {
+  font-size: 0.92rem;
 }
 
 .dados dd:last-child {

@@ -1,5 +1,5 @@
 {
-  "_comoEditar": "Este é o único arquivo que precisa ser alterado para atualizar telefone, endereço, horário, e-mail, redes sociais e links oficiais. Salve e envie para o servidor: todas as páginas do site passam a mostrar o novo conteúdo.",
+  "_comoEditar": "Este é o único arquivo que precisa ser alterado para atualizar endereço, horário, e-mail e links oficiais. Salve e envie para o servidor: todas as páginas do site passam a mostrar o novo conteúdo.",
 
   "identificacao": {
     "nomeCurto": "Cartório Arquimedes Bucar",
@@ -20,11 +20,7 @@
   },
 
   "contato": {
-    "telefone": "(88) 8812-7535",
-    "telefoneLink": "+558888127535",
-    "email": "atendimento@2oficioguaraciaba.com.br",
-    "instagram": "@2cartorioguaraciaba",
-    "instagramUrl": "https://www.instagram.com/2cartorioguaraciaba"
+    "email": "atendimento@2oficioguaraciaba.com.br"
   },
 
   "atendimento": {
@@ -34,7 +30,7 @@
       { "dia": "Sábado", "horario": "Fechado" },
       { "dia": "Domingo e feriados", "horario": "Fechado" }
     ],
-    "observacao": "Em vésperas de feriado e em recessos o horário pode ser reduzido. Confirme pelo telefone antes de se deslocar."
+    "observacao": "Em vésperas de feriado e em recessos o horário pode ser reduzido. Confirme por e-mail antes de se deslocar."
   },
 
   "responsaveis": {

@@ -13,16 +13,15 @@ alterados por FTP — todas as páginas passam a mostrar o novo conteúdo.
 
 | Arquivo | O que contém |
 |---|---|
-| `dados/cartorio.json` | Nome, descritor, denominação oficial, CNS, titular, endereço, CEP, telefone, e-mail, Instagram, horários, assuntos dos e-mails, links oficiais e menu |
+| `dados/cartorio.json` | Nome, descritor, denominação oficial, CNS, titular, endereço, CEP, e-mail, horários, assuntos dos e-mails, links oficiais e menu |
 | `dados/servicos.json` | As cinco atribuições: título, resumo, lista de serviços e documentação de cada uma |
 | `dados/conteudo.json` | Apresentação (quem somos), missão/visão/valores, aviso sobre registro civil, portais de certidões, perguntas frequentes, modelos para download e Agenda 2030 |
 
 Regras simples ao editar o JSON:
 
 - Os textos entre aspas devem continuar entre aspas. Vírgulas separam os itens.
-- Para trocar um telefone, mude **os dois campos**: `telefone` (como aparece na tela) e
-  `telefoneLink` (somente números, com `+55`).
-- Para trocar o e-mail de contato, mude `contato.email`; para trocar o assunto dos
+- O site usa **apenas o e-mail** como forma de contato. Para trocar, mude `contato.email`.
+- Para trocar o assunto dos
   e-mails enviados pelos botões, mude os textos em `assuntos`.
 - Use um validador de JSON (por exemplo, `jsonlint.com`) antes de enviar, ou abra o site
   e confira se o aviso "Não foi possível carregar as informações do site" não aparece.
@@ -89,7 +88,7 @@ Cada HTML tem apenas o conteúdo próprio daquela página, com dois pontos de mo
   `js/layout.js` a partir do JSON (menu e rodapé existem em um único lugar).
 - `data-render="nome-do-bloco"` — bloco montado por `js/paginas.js` (cartões, contato,
   FAQ, modelos, ODS, dados da serventia).
-- `data-campo="telefone"`, `data-link="tjce"`, `data-email="pedido"` — textos e links
+- `data-campo="email"`, `data-link="tjce"`, `data-email="pedido"` — textos e links
   preenchidos por `js/vinculos.js` com os dados de `cartorio.json`.
 
 Para editar textos corridos (quem somos, privacidade, emolumentos, selo digital), edite o

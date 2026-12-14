@@ -1,9 +1,9 @@
 // vinculos.js — liga os elementos marcados no HTML aos dados do JSON.
 //
-//   data-campo="telefone"   → substitui o texto do elemento
+//   data-campo="email"      → substitui o texto do elemento
 //   data-link="tjce"        → define o href do link
 //   data-email="pedido"     → monta um link de e-mail com o assunto padrão
-//   data-texto="telefone"   → preenche também o texto do link
+//   data-texto="email"      → preenche também o texto do link
 
 import { consultarTodos } from "./utilitarios.js";
 
@@ -23,9 +23,7 @@ export function valores(cartorio) {
     endereco: endereco.logradouro,
     enderecoCompleto: `${endereco.logradouro} · ${endereco.cidade} – ${endereco.uf}`,
     cep: endereco.cep,
-    telefone: contato.telefone,
     email: contato.email,
-    instagram: contato.instagram,
     horario: atendimento.resumo,
     responsavelOuvidoria: responsaveis.ouvidoria,
     encarregado: responsaveis.encarregado,
@@ -46,9 +44,7 @@ export function destinos(cartorio) {
   const enderecoCodificado = encodeURIComponent(consulta);
 
   return {
-    telefone: `tel:${cartorio.contato.telefoneLink}`,
     email: linkEmail(cartorio, "duvida"),
-    instagram: cartorio.contato.instagramUrl,
     mapa: `https://www.google.com/maps?q=${enderecoCodificado}`,
     mapaEmbed: `https://www.google.com/maps?q=${enderecoCodificado}&output=embed`,
     ...cartorio.links

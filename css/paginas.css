@@ -151,6 +151,7 @@
 
 .informacao__valor {
   display: block;
+  overflow-wrap: anywhere;
   font-size: 0.97rem;
   font-weight: 600;
   line-height: 1.45;
@@ -160,14 +161,22 @@
 .informacao__valor a {
   color: var(--titulo);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .informacao__valor a:hover {
   color: var(--primaria);
 }
 
+/* O e-mail é longo: um pouco menor para caber melhor no cartão. */
+.informacao__valor a[data-link="email"] {
+  font-size: 0.85rem;
+  letter-spacing: -0.01em;
+}
+
 .informacao p {
   margin: 0;
+  min-width: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -176,6 +185,7 @@
 
 .contato-grade {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--esp-6);
 }
 
@@ -267,7 +277,7 @@
   }
 
   .contato-grade {
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     align-items: start;
     gap: var(--esp-7);
   }

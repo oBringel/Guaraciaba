@@ -21,7 +21,7 @@ export function cabecalhoHtml(cartorio, paginaAtual) {
       </a>
 
       <p class="cabecalho__contato">
-        <a data-link="telefone" data-texto="telefone"></a><br />
+        <a data-link="email" data-texto="email"></a><br />
         <span data-campo="horario"></span>
       </p>
 
@@ -62,9 +62,7 @@ export function rodapeHtml(cartorio, servicos) {
             <span data-campo="endereco"></span><br />
             <span data-campo="cidade"></span> – <span data-campo="uf"></span> ·
             CEP <span data-campo="cep"></span><br />
-            Telefone: <a data-link="telefone" data-texto="telefone"></a><br />
-            E-mail: <a data-link="email" data-texto="email"></a><br />
-            Instagram: <a data-link="instagram" data-texto="instagram"></a>
+            E-mail: <a data-link="email" data-texto="email"></a>
           </address>
           <p class="sem-margem" data-campo="horario"></p>
         </div>

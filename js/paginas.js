@@ -44,12 +44,8 @@ export function blocoContato(cartorio) {
               CEP <span data-campo="cep"></span>
             </address>
             <dl class="dados">
-              <dt>Telefone</dt>
-              <dd><a data-link="telefone" data-texto="telefone"></a></dd>
               <dt>E-mail</dt>
               <dd><a data-link="email" data-texto="email"></a></dd>
-              <dt>Instagram</dt>
-              <dd><a data-link="instagram" data-texto="instagram"></a></dd>
             </dl>
             <div class="botoes">
               <a class="botao botao--principal" data-email="duvida">Enviar e-mail</a>
@@ -111,8 +107,6 @@ export function blocoOuvidoria() {
           <dd><span data-campo="responsavelOuvidoria"></span></dd>
           <dt>E-mail</dt>
           <dd><a data-link="email" data-texto="email"></a></dd>
-          <dt>Telefone</dt>
-          <dd><a data-link="telefone" data-texto="telefone"></a></dd>
           <dt>Presencialmente</dt>
           <dd><span data-campo="enderecoCompleto"></span></dd>
           <dt>Horário</dt>
@@ -128,8 +122,6 @@ export function blocoPrivacidade() {
           <dd><span data-campo="encarregado"></span></dd>
           <dt>E-mail</dt>
           <dd><a data-link="email" data-texto="email"></a></dd>
-          <dt>Telefone</dt>
-          <dd><a data-link="telefone" data-texto="telefone"></a></dd>
           <dt>Presencialmente</dt>
           <dd>
             <span data-campo="enderecoCompleto"></span> &middot;
