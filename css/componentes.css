@@ -77,6 +77,11 @@
   transform: translateY(1px);
 }
 
+/* O botão de e-mail mostra o endereço inteiro: deixa quebrar a linha. */
+.botao[data-email] {
+  overflow-wrap: anywhere;
+}
+
 .botao--principal,
 .botao--contraste {
   background-color: var(--primaria);

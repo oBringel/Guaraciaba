@@ -78,7 +78,11 @@ export function preencherVinculos(cartorio, raiz = document) {
     }
   });
 
+  // Botões de e-mail: o texto é só o endereço, para o visitante poder ler e
+  // copiar. O assunto continua sendo definido pelo data-email de cada botão.
   consultarTodos("[data-email]", raiz).forEach((elemento) => {
     elemento.setAttribute("href", linkEmail(cartorio, elemento.dataset.email));
+    elemento.textContent = textos.email;
+    elemento.setAttribute("title", `Enviar e-mail para ${textos.email}`);
   });
 }
