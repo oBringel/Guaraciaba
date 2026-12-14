@@ -2,7 +2,7 @@
 
 import { carregarDados } from "./dados.js";
 import { montarLayout, ativarMenu } from "./layout.js";
-import { preencherVinculos } from "./vinculos.js";
+import { preencherVinculos, ativarAjudaEmail } from "./vinculos.js";
 import { renderizarConteudo } from "./paginas.js";
 import { ativarTransicao } from "./transicao.js";
 import { consultar } from "./utilitarios.js";
@@ -38,6 +38,7 @@ async function iniciar() {
     montarLayout(dados.cartorio, dados.servicos);
     renderizarConteudo(dados);
     preencherVinculos(dados.cartorio);
+    ativarAjudaEmail(dados.cartorio);
     ativarMenu();
     ativarTransicao();
     atualizarTitulo(dados.cartorio);
