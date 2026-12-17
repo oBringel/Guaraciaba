@@ -87,94 +87,23 @@ export function preencherVinculos(cartorio, raiz = document) {
   });
 }
 
-async function copiarTexto(texto) {
-  try {
-    await navigator.clipboard.writeText(texto);
-    return true;
-  } catch {
-    const area = document.createElement("textarea");
-    area.value = texto;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.append(area);
-    area.select();
-    const copiou = document.execCommand && document.execCommand("copy");
-    area.remove();
-    return Boolean(copiou);
-  }
-}
-
-// Nem todo aparelho tem um aplicativo de e-mail: nesse caso o link mailto não
-// abre nada. Depois do clique oferecemos copiar o endereço ou abrir no webmail.
-function montarAjudaEmail(cartorio, assunto) {
+// Endereço da tela de escrita do Gmail, já com destinatário e assunto.
+// O link mailto não serve: sem um aplicativo de e-mail configurado o
+// navegador só cancela a ação, sem abrir nada.
+export function linkGmail(cartorio, assunto = "duvida") {
   const email = cartorio.contato.email;
   const titulo = cartorio.assuntos[assunto] || cartorio.assuntos.duvida;
-  const assuntoCodificado = encodeURIComponent(titulo);
-
-  const caixa = document.createElement("div");
-  caixa.className = "ajuda-email";
-
-  const pergunta = document.createElement("p");
-  pergunta.textContent = "O aplicativo de e-mail não abriu? Use uma destas opções:";
-  caixa.append(pergunta);
-
-  const acoes = document.createElement("p");
-  acoes.className = "ajuda-email__acoes";
-
-  const copiar = document.createElement("button");
-  copiar.type = "button";
-  copiar.className = "botao botao--secundario";
-  copiar.textContent = "Copiar endereço";
-  copiar.addEventListener("click", async () => {
-    const copiou = await copiarTexto(email);
-    copiar.textContent = copiou ? "Endereço copiado" : email;
-    window.setTimeout(() => {
-      copiar.textContent = "Copiar endereço";
-    }, 3000);
-  });
-  acoes.append(copiar);
-
-  [
-    ["Gmail", `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${assuntoCodificado}`],
-    ["Outlook", `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(email)}&subject=${assuntoCodificado}`]
-  ].forEach(([nome, url]) => {
-    const link = document.createElement("a");
-    link.className = "botao botao--secundario";
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "external noopener";
-    link.textContent = `Abrir no ${nome}`;
-    acoes.append(link);
-  });
-
-  const fechar = document.createElement("button");
-  fechar.type = "button";
-  fechar.className = "ajuda-email__fechar";
-  fechar.textContent = "Fechar";
-  fechar.addEventListener("click", () => caixa.remove());
-  acoes.append(fechar);
-
-  caixa.append(acoes);
-  return caixa;
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(titulo)}`;
 }
 
-export function ativarAjudaEmail(cartorio) {
-  let caixa = null;
-
+export function ativarBotoesEmail(cartorio) {
   document.addEventListener("click", (evento) => {
     const botao = evento.target.closest && evento.target.closest("[data-email]");
     if (!botao) return;
 
-    const assunto = botao.dataset.email;
-
-    // Dá tempo de o aplicativo de e-mail abrir antes de mostrar as opções.
-    window.setTimeout(() => {
-      if (caixa) caixa.remove();
-
-      caixa = montarAjudaEmail(cartorio, assunto);
-      const ancora = botao.closest("p") || botao;
-      ancora.parentElement.insertBefore(caixa, ancora.nextSibling);
-    }, 800);
+    // O href continua mailto para quem abre o link sem JavaScript.
+    // No clique normal abrimos o Gmail em outra aba.
+    evento.preventDefault();
+    window.open(linkGmail(cartorio, botao.dataset.email), "_blank", "noopener");
   });
 }
