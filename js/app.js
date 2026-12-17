@@ -1,11 +1,11 @@
 // app.js — ponto de entrada. Carrega os dados, monta a moldura e o conteúdo.
 
-import { carregarDados } from "./dados.js?v=3";
-import { montarLayout, ativarMenu } from "./layout.js?v=3";
-import { preencherVinculos } from "./vinculos.js?v=3";
-import { renderizarConteudo } from "./paginas.js?v=3";
-import { ativarTransicao } from "./transicao.js?v=3";
-import { consultar } from "./utilitarios.js?v=3";
+import { carregarDados } from "./dados.js?v=4";
+import { montarLayout, ativarMenu } from "./layout.js?v=4";
+import { preencherVinculos } from "./vinculos.js?v=4";
+import { renderizarConteudo } from "./paginas.js?v=4";
+import { ativarTransicao } from "./transicao.js?v=4";
+import { consultar } from "./utilitarios.js?v=4";
 
 function atualizarTitulo(cartorio) {
   const { nomeCurto, descritor } = cartorio.identificacao;

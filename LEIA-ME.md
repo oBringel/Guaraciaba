@@ -112,9 +112,9 @@ HTML da página. Para dados repetidos, edite o JSON.
    confirmar que o menu e o rodapé aparecem.
 4. Ao alterar apenas o JSON, basta reenviar o arquivo de `dados/` correspondente.
 5. Ao alterar arquivos de `js/` ou `css/`, envie também os HTML: eles apontam para
-   `js/...?v=3` e `css/...?v=3`. O servidor guarda esses arquivos em cache por muito
+   `js/...?v=4` e `css/...?v=4`. O servidor guarda esses arquivos em cache por muito
    tempo. Para forçar a troca, aumente o número da versão nos HTML e nos imports dos
-   módulos em `js/` (por exemplo `v=4`).
+   módulos em `js/` (por exemplo `v=5`).
 
 Os botões de contato preservam o rótulo definido no HTML e, assim como os links de e-mail,
 abrem a tela de escrever do Gmail em uma nova aba, com destinatário (`contato.email`) e

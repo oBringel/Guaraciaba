@@ -5,7 +5,7 @@
 //   data-email="pedido"     → monta um link de e-mail com o assunto padrão
 //   data-texto="email"      → preenche também o texto do link
 
-import { consultarTodos } from "./utilitarios.js?v=3";
+import { consultarTodos } from "./utilitarios.js?v=4";
 
 /** Textos simples que podem ser usados em data-campo / data-texto. */
 export function valores(cartorio) {

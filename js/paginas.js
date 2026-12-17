@@ -1,9 +1,9 @@
 // paginas.js — blocos que cada página monta a partir dos arquivos JSON.
 // O HTML da página indica o que deve aparecer com data-render="nome-do-bloco".
 
-import { esc, consultar, consultarTodos, juntar } from "./utilitarios.js?v=3";
-import { acordeao, aviso, lista } from "./componentes.js?v=3";
-import { destinos } from "./vinculos.js?v=3";
+import { esc, consultar, consultarTodos, juntar } from "./utilitarios.js?v=4";
+import { acordeao, aviso, lista } from "./componentes.js?v=4";
+import { destinos } from "./vinculos.js?v=4";
 
 const numero = (indice) => String(indice + 1).padStart(2, "0");
 
@@ -35,40 +35,69 @@ export function blocoContato(cartorio) {
     .join("\n");
 
   return `      <div class="contato-grade">
-        <div>
-          <div class="painel painel--destaque">
-            <h3 class="cartao__titulo" data-campo="nomeCurto"></h3>
-            <address>
-              <span data-campo="endereco"></span><br />
-              <span data-campo="cidade"></span> – <span data-campo="uf"></span><br />
-              CEP <span data-campo="cep"></span>
-            </address>
-            <dl class="dados">
-              <dt>E-mail</dt>
-              <dd><a data-link="email" data-texto="email"></a></dd>
-            </dl>
-            <div class="botoes">
-              <a class="botao botao--principal" data-email="duvida">Enviar e-mail</a>
-            </div>
-          </div>
+        <div class="contato-coluna">
+          <section class="painel contato-cartao" aria-labelledby="contato-nome">
+            <h3 class="contato-cartao__titulo" id="contato-nome" data-campo="nomeCurto"></h3>
 
-          <h3 class="secao__titulo espaco-acima">Horário de atendimento</h3>
-          <table class="horarios">
-            <caption>Atendimento ao público na sede da serventia.</caption>
-            <tbody>
+            <div class="contato-item">
+              <span class="contato-item__icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              </span>
+              <div class="contato-item__conteudo">
+                <h4>Endereço</h4>
+                <address>
+                  <span data-campo="endereco"></span><br />
+                  <span data-campo="cidade"></span> – <span data-campo="uf"></span><br />
+                  <span class="contato-item__cep">CEP <span data-campo="cep"></span></span>
+                </address>
+              </div>
+            </div>
+
+            <div class="contato-item">
+              <span class="contato-item__icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <rect x="3" y="5.5" width="18" height="13" rx="2" />
+                  <path d="m3.5 7 8.5 6 8.5-6" />
+                </svg>
+              </span>
+              <div class="contato-item__conteudo">
+                <h4>Atendimento por e-mail</h4>
+                <p class="contato-item__email" data-campo="email"></p>
+              </div>
+            </div>
+
+            <a class="botao botao--principal contato-cartao__acao" data-email="duvida">
+              Enviar e-mail
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <p class="contato-cartao__ajuda">Abre o Gmail em uma nova aba.</p>
+          </section>
+
+          <section class="painel contato-horarios" aria-labelledby="contato-horarios-titulo">
+            <h3 class="contato-cartao__titulo" id="contato-horarios-titulo">Horário de atendimento</h3>
+            <table class="horarios" aria-labelledby="contato-horarios-titulo">
+              <tbody>
 ${linhasHorario}
-            </tbody>
-          </table>
-          <p class="nota">${esc(atendimento.observacao)}</p>
+              </tbody>
+            </table>
+            <p class="contato-horarios__nota">${esc(atendimento.observacao)}</p>
+          </section>
         </div>
 
-        <div class="mapa">
+        <section class="mapa contato-mapa" aria-labelledby="contato-mapa-titulo">
+          <div class="contato-mapa__cabecalho">
+            <h3 class="contato-cartao__titulo" id="contato-mapa-titulo">Localização</h3>
+            <a class="botao contato-mapa__acao" data-link="mapa">Como chegar <span aria-hidden="true">&nearr;</span></a>
+          </div>
           <iframe
             src="${esc(destinos(cartorio).mapaEmbed)}"
             title="Mapa com a localização do cartório"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
+        </section>
       </div>`;
 }
 

@@ -189,6 +189,163 @@
   gap: var(--esp-6);
 }
 
+/* Página de contato — cartões e mapa com hierarquia e espaçamento próprios. */
+.contato-coluna {
+  display: grid;
+  gap: var(--esp-5);
+  min-width: 0;
+}
+
+.contato-cartao,
+.contato-horarios {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-media);
+}
+
+.contato-cartao {
+  border-top: 3px solid var(--primaria);
+}
+
+.contato-cartao__titulo {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.contato-item {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--esp-3);
+  padding-block: var(--esp-5);
+  border-bottom: 1px solid var(--borda);
+}
+
+.contato-item__icone {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background-color: var(--primaria-suave);
+  color: var(--primaria-escura);
+  border-radius: var(--raio-pequeno);
+}
+
+.contato-item__icone svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.contato-item__conteudo {
+  min-width: 0;
+}
+
+.contato-item h4 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--suave);
+  margin: 0 0 var(--esp-1);
+}
+
+.contato-item address,
+.contato-item__email {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--titulo);
+  margin: 0;
+}
+
+.contato-item__cep {
+  color: var(--suave);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.contato-item__email {
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.contato-cartao__acao {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--esp-5);
+  position: relative;
+}
+
+.contato-cartao__acao span {
+  position: absolute;
+  right: var(--esp-4);
+  font-size: 1.15rem;
+}
+
+.contato-cartao__ajuda {
+  margin: var(--esp-2) 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--suave);
+}
+
+.contato-horarios .horarios {
+  margin-top: var(--esp-3);
+}
+
+.contato-horarios .horarios td {
+  white-space: nowrap;
+  font-weight: 500;
+  padding-left: var(--esp-3);
+}
+
+.contato-horarios__nota {
+  margin: var(--esp-3) 0 0;
+  padding: var(--esp-3) var(--esp-4);
+  border-left: 3px solid var(--primaria);
+  border-radius: 0 var(--raio-pequeno) var(--raio-pequeno) 0;
+  background-color: var(--primaria-suave);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--texto);
+}
+
+.contato-mapa {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contato-mapa__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-5);
+  border-bottom: 1px solid var(--borda);
+}
+
+.contato-mapa__acao {
+  border: 1px solid var(--primaria);
+  color: var(--primaria-escura);
+  background: var(--branco);
+  padding: 0.65rem 1rem;
+  min-height: 44px;
+}
+
+.contato-mapa__acao:hover {
+  background-color: var(--primaria-suave);
+  color: var(--primaria-escura);
+}
+
+.contato-mapa__acao:focus-visible {
+  outline: 2px solid var(--primaria);
+  outline-offset: 3px;
+}
+
 .mapa {
   border: 1px solid var(--borda);
   border-radius: var(--raio);
@@ -203,6 +360,12 @@
   height: 100%;
   min-height: 22rem;
   border: 0;
+}
+
+.contato-mapa iframe {
+  flex: 1;
+  height: auto;
+  min-height: 24rem;
 }
 
 .horarios {
@@ -278,7 +441,7 @@
 
   .contato-grade {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    align-items: start;
-    gap: var(--esp-7);
+    align-items: stretch;
+    gap: var(--esp-6);
   }
 }
