@@ -1,7 +1,7 @@
 // layout.js — cabeçalho, rodapé e menu do celular.
 // O HTML das páginas guarda só o conteúdo; a moldura é montada aqui.
 
-import { esc, consultar } from "./utilitarios.js?v=2";
+import { esc, consultar } from "./utilitarios.js?v=3";
 
 export function cabecalhoHtml(cartorio, paginaAtual) {
   const itens = cartorio.navegacao
@@ -21,7 +21,7 @@ export function cabecalhoHtml(cartorio, paginaAtual) {
       </a>
 
       <p class="cabecalho__contato">
-        <a data-link="email" data-texto="email"></a><br />
+        <a data-email="duvida">Entrar em contato</a><br />
         <span data-campo="horario"></span>
       </p>
 

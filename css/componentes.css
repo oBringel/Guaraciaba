@@ -77,9 +77,19 @@
   transform: translateY(1px);
 }
 
-/* O botão de e-mail mostra o endereço inteiro: deixa quebrar a linha. */
-.botao[data-email] {
-  overflow-wrap: anywhere;
+/* Botões de contato: rótulos curtos e foco visível pelo teclado. */
+.botao[data-email]:focus-visible {
+  outline: 2px solid var(--primaria);
+  outline-offset: 3px;
+}
+
+.botao--claro[data-email] {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.botao--claro[data-email]:focus-visible,
+.botao--contraste[data-email]:focus-visible {
+  outline-color: currentColor;
 }
 
 .botao--principal,

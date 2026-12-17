@@ -5,7 +5,7 @@
 //   data-email="pedido"     → monta um link de e-mail com o assunto padrão
 //   data-texto="email"      → preenche também o texto do link
 
-import { consultarTodos } from "./utilitarios.js?v=2";
+import { consultarTodos } from "./utilitarios.js?v=3";
 
 /** Textos simples que podem ser usados em data-campo / data-texto. */
 export function valores(cartorio) {
@@ -32,11 +32,6 @@ export function valores(cartorio) {
   };
 }
 
-export function linkEmail(cartorio, assunto = "duvida") {
-  const titulo = cartorio.assuntos[assunto] || cartorio.assuntos.duvida;
-  return `mailto:${cartorio.contato.email}?subject=${encodeURIComponent(titulo)}`;
-}
-
 export function destinos(cartorio) {
   const consulta =
     cartorio.endereco.consultaMapa ||
@@ -44,7 +39,7 @@ export function destinos(cartorio) {
   const enderecoCodificado = encodeURIComponent(consulta);
 
   return {
-    email: linkEmail(cartorio, "duvida"),
+    email: linkGmail(cartorio, "duvida"),
     mapa: `https://www.google.com/maps?q=${enderecoCodificado}`,
     mapaEmbed: `https://www.google.com/maps?q=${enderecoCodificado}&output=embed`,
     ...cartorio.links
@@ -78,12 +73,13 @@ export function preencherVinculos(cartorio, raiz = document) {
     }
   });
 
-  // Botões de e-mail: o texto é só o endereço, para o visitante poder ler e
-  // copiar. O assunto continua sendo definido pelo data-email de cada botão.
+  // Mantém o rótulo de cada botão e abre o Gmail por um link HTTPS nativo.
+  // O assunto continua sendo definido pelo data-email de cada botão.
   consultarTodos("[data-email]", raiz).forEach((elemento) => {
-    elemento.setAttribute("href", linkEmail(cartorio, elemento.dataset.email));
-    elemento.textContent = textos.email;
-    elemento.setAttribute("title", `Enviar e-mail para ${textos.email}`);
+    elemento.setAttribute("href", linkGmail(cartorio, elemento.dataset.email));
+    elemento.setAttribute("target", "_blank");
+    elemento.setAttribute("rel", "external noopener");
+    elemento.setAttribute("title", `Abrir Gmail em nova aba para escrever a ${textos.email}`);
   });
 }
 
@@ -96,14 +92,3 @@ export function linkGmail(cartorio, assunto = "duvida") {
   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(titulo)}`;
 }
 
-export function ativarBotoesEmail(cartorio) {
-  document.addEventListener("click", (evento) => {
-    const botao = evento.target.closest && evento.target.closest("[data-email]");
-    if (!botao) return;
-
-    // O href continua mailto para quem abre o link sem JavaScript.
-    // No clique normal abrimos o Gmail em outra aba.
-    evento.preventDefault();
-    window.open(linkGmail(cartorio, botao.dataset.email), "_blank", "noopener");
-  });
-}

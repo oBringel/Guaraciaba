@@ -1,6 +1,6 @@
 // componentes.js — peças de interface reaproveitadas pelas páginas.
 
-import { esc } from "./utilitarios.js?v=2";
+import { esc } from "./utilitarios.js?v=3";
 
 export function acordeao({ titulo, html }) {
   return `        <details class="acordeao">

@@ -1,9 +1,9 @@
 // paginas.js — blocos que cada página monta a partir dos arquivos JSON.
 // O HTML da página indica o que deve aparecer com data-render="nome-do-bloco".
 
-import { esc, consultar, consultarTodos, juntar } from "./utilitarios.js?v=2";
-import { acordeao, aviso, lista } from "./componentes.js?v=2";
-import { destinos } from "./vinculos.js?v=2";
+import { esc, consultar, consultarTodos, juntar } from "./utilitarios.js?v=3";
+import { acordeao, aviso, lista } from "./componentes.js?v=3";
+import { destinos } from "./vinculos.js?v=3";
 
 const numero = (indice) => String(indice + 1).padStart(2, "0");
 
