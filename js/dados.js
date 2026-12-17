@@ -3,7 +3,9 @@
 const PASTA_DADOS = new URL("../dados/", import.meta.url);
 
 async function lerArquivo(nome) {
-  const resposta = await fetch(new URL(`${nome}.json`, PASTA_DADOS));
+  // O servidor manda cache longo; no-cache garante que uma edição do JSON
+  // apareça assim que o arquivo for enviado.
+  const resposta = await fetch(new URL(`${nome}.json`, PASTA_DADOS), { cache: "no-cache" });
 
   if (!resposta.ok) {
     throw new Error(`Falha ao carregar dados/${nome}.json (HTTP ${resposta.status}).`);

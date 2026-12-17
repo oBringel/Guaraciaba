@@ -1,7 +1,7 @@
 // layout.js — cabeçalho, rodapé e menu do celular.
 // O HTML das páginas guarda só o conteúdo; a moldura é montada aqui.
 
-import { esc, consultar } from "./utilitarios.js";
+import { esc, consultar } from "./utilitarios.js?v=2";
 
 export function cabecalhoHtml(cartorio, paginaAtual) {
   const itens = cartorio.navegacao
